@@ -1,0 +1,14 @@
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated pipeline output
+output/
+
+# Local tools and operating-system files
+.DS_Store
+Thumbs.db
+.vscode/*.log
+

@@ -1,0 +1,6 @@
+order_id,event_time,store,product,quantity,unit_price
+o-1001,2026-08-10T09:01:00Z,Sydney,keyboard,2,79.50
+o-1002,2026-08-10T09:02:00Z,Melbourne,mouse,3,35.00
+o-1003,2026-08-10T09:04:00Z,Sydney,mouse,1,35.00
+o-1004,2026-08-10T09:07:00Z,Brisbane,monitor,2,299.00
+o-1005,2026-08-10T09:09:00Z,Melbourne,keyboard,1,79.50

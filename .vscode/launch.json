@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Dataflow Lab: Debug sales batch",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/pipelines/sales_batch.py",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--input",
+        "data/sales.csv",
+        "--output",
+        "output/debug-summary",
+        "--runner",
+        "DirectRunner"
+      ]
+    }
+  ]
+}
+

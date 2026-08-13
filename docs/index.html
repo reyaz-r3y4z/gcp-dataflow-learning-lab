@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A hands-on, zero-to-expert Apache Beam and Google Cloud Dataflow learning lab.">
+  <meta property="og:title" content="Google Cloud Dataflow Learning Lab">
+  <meta property="og:description" content="Learn Dataflow by building, breaking, observing, and repairing real pipelines.">
+  <title>Dataflow Learning Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav aria-label="Primary navigation">
+      <a class="brand" href="#top"><span class="mark">D</span> Dataflow Lab</a>
+      <div class="nav-links">
+        <a href="#path">Learning path</a>
+        <a href="#lab">First lab</a>
+        <a href="https://github.com/reyaz-r3y4z/gcp-dataflow-learning-lab">GitHub</a>
+      </div>
+    </nav>
+    <div id="top" class="hero-grid">
+      <section>
+        <p class="eyebrow">Google Cloud · Apache Beam · Python</p>
+        <h1>Learn Dataflow by moving real data.</h1>
+        <p class="lede">A hands-on path from your first local pipeline to reliable, secure, observable streaming systems on GCP.</p>
+        <div class="actions">
+          <a class="button primary" href="#path">Start learning</a>
+          <a class="button secondary" href="https://github.com/reyaz-r3y4z/gcp-dataflow-learning-lab/blob/main/WORKBOOK.md">Open workbook</a>
+        </div>
+        <div class="stats" aria-label="Course summary">
+          <div><strong>14</strong><span>modules</span></div>
+          <div><strong>8+</strong><span>practical labs</span></div>
+          <div><strong>1</strong><span>capstone</span></div>
+        </div>
+      </section>
+      <div class="pipeline-card" aria-label="Dataflow architecture example">
+        <div class="card-label">LIVE PIPELINE MENTAL MODEL</div>
+        <div class="node source"><span>01</span><b>Pub/Sub</b><small>unbounded events</small></div>
+        <div class="flow"><i></i><i></i><i></i></div>
+        <div class="node process"><span>02</span><b>Dataflow</b><small>window · transform · aggregate</small></div>
+        <div class="flow"><i></i><i></i><i></i></div>
+        <div class="node sink"><span>03</span><b>BigQuery</b><small>analytics-ready results</small></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="mental section">
+      <p class="eyebrow">The core distinction</p>
+      <h2>Model it once. Run it where it fits.</h2>
+      <div class="concept-grid">
+        <article><span>01</span><h3>Apache Beam</h3><p>The programming model and SDK that describes your pipeline.</p></article>
+        <article><span>02</span><h3>Runner</h3><p>The engine that executes the graph—locally or in the cloud.</p></article>
+        <article><span>03</span><h3>Dataflow</h3><p>Google Cloud's managed service for running Beam at scale.</p></article>
+        <article><span>04</span><h3>Job</h3><p>One running instance, with workers, metrics, logs, and state.</p></article>
+      </div>
+    </section>
+
+    <section id="path" class="section path-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Zero to expert</p><h2>Your learning path</h2></div>
+        <p>Mark modules complete as you work. Progress is saved in this browser.</p>
+      </div>
+      <div class="progress-wrap"><div class="progress"><span id="progressBar"></span></div><output id="progressText">0 of 14 complete</output></div>
+      <div id="modules" class="modules"></div>
+    </section>
+
+    <section id="lab" class="section lab-section">
+      <div>
+        <p class="eyebrow">Lab 01 · Direct Runner</p>
+        <h2>Revenue by store</h2>
+        <p>Your first pipeline reads CSV orders, validates rows, calculates revenue, performs a keyed aggregation, and writes JSON output—without using cloud resources.</p>
+        <ol>
+          <li>Predict the three output totals.</li>
+          <li>Run the pipeline locally.</li>
+          <li>Change one record and explain the result.</li>
+          <li>Break a numeric value and trace the failure.</li>
+        </ol>
+        <a class="text-link" href="https://github.com/reyaz-r3y4z/gcp-dataflow-learning-lab/blob/main/pipelines/sales_batch.py">Explore the pipeline →</a>
+      </div>
+      <pre aria-label="Pipeline command"><code><span class="comment"># Activate your environment, then:</span>
+python pipelines\sales_batch.py `
+  --input data\sales.csv `
+  --output output\summary
+
+Get-Content output\summary*</code></pre>
+    </section>
+
+    <section class="section capstone">
+      <p class="eyebrow">Capstone architecture</p>
+      <h2>Reliable retail analytics</h2>
+      <p>Unify historical backfills and live event processing with shared transforms, explicit correctness policies, and production operations.</p>
+      <div class="cap-grid">
+        <div><b>Batch</b><span>Cloud Storage → Dataflow → BigQuery</span></div>
+        <div><b>Streaming</b><span>Pub/Sub → Dataflow → BigQuery</span></div>
+        <div><b>Reliability</b><span>Dead-letter path · tests · replay safety</span></div>
+        <div><b>Operations</b><span>Metrics · alerts · runbook · rollback</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>Built as a hands-on GCP engineering portfolio project.</span><a href="#top">Back to top ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
